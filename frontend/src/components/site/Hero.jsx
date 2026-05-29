@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { PawPrint, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const HERO_IMG = "https://static.prod-images.emergentagent.com/jobs/78fcafa9-b487-4e88-9024-b4c7b9f36c1b/images/f1deb298fddb39d0144c7e829270823a2e3cd2b9efbfd677379f6e32a33268a4.png";
+import { HeroScene } from "./HeroScene";
 
 export const Hero = () => {
   return (
@@ -11,7 +10,7 @@ export const Hero = () => {
       <div className="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-gold/20 blur-3xl" />
       <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-sage/15 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-2 lg:gap-8 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-28 lg:pt-24">
         {/* Copy */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -52,35 +51,14 @@ export const Hero = () => {
           </div>
         </motion.div>
 
-        {/* 3D mockup */}
+        {/* Cinematic 3D brand scene */}
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          {/* soft ambient backing glow */}
-          <div className="pointer-events-none absolute -inset-4 rounded-[2.75rem] bg-gold/10 blur-2xl" />
-
-          <div className="animate-floaty relative mx-auto w-full max-w-xl">
-            <div className="overflow-hidden rounded-[2rem] bg-card shadow-float ring-1 ring-navy/5">
-              <img
-                src={HERO_IMG}
-                alt="Paws & Miles premium care kit with care box, foam bottle, wipes, balm jar and VIP card"
-                className="block w-full"
-              />
-            </div>
-
-            {/* floating chips */}
-            <div className="absolute -left-3 top-8 hidden rounded-2xl border border-border/60 bg-card/95 px-4 py-3 shadow-card backdrop-blur sm:block">
-              <p className="text-xs font-semibold text-navy">VIP Care Card</p>
-              <p className="text-[11px] text-navy/60">5th box free</p>
-            </div>
-            <div className="absolute -bottom-4 right-3 hidden rounded-2xl bg-navy px-4 py-3 shadow-soft sm:block">
-              <p className="text-xs font-semibold text-cream">5 Care Routines</p>
-              <p className="text-[11px] text-cream/70">Built for real life</p>
-            </div>
-          </div>
+          <HeroScene />
         </motion.div>
       </div>
     </section>
