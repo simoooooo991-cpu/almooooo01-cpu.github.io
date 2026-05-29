@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Logo } from "./Logo";
 import { NAV_LINKS } from "@/data/content";
 
@@ -49,6 +49,8 @@ export const Header = () => {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[88%] max-w-sm border-l border-border bg-cream">
+              <SheetTitle className="sr-only">Navigation menu</SheetTitle>
+              <SheetDescription className="sr-only">Browse Paws &amp; Miles care boxes and plans</SheetDescription>
               <div className="mb-8 mt-2">
                 <Logo />
               </div>
