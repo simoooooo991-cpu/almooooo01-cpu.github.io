@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { PawPrint, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const HERO_IMG = "https://static.prod-images.emergentagent.com/jobs/78fcafa9-b487-4e88-9024-b4c7b9f36c1b/images/c0f29c548ea76a17a13ebcfc14d56e3f0fd510f4ae8474030a09762191e33b84.png";
+const HERO_IMG = "https://static.prod-images.emergentagent.com/jobs/78fcafa9-b487-4e88-9024-b4c7b9f36c1b/images/f1deb298fddb39d0144c7e829270823a2e3cd2b9efbfd677379f6e32a33268a4.png";
 
 export const Hero = () => {
   return (
@@ -59,22 +59,27 @@ export const Hero = () => {
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="absolute inset-x-6 bottom-6 top-10 rounded-[2.5rem] bg-card/60 shadow-float" />
-          <div className="animate-floaty relative">
-            <img
-              src={HERO_IMG}
-              alt="Paws & Miles premium care box with wipes, foam bottle, balm and VIP card"
-              className="relative mx-auto w-full max-w-lg drop-shadow-2xl"
-            />
-          </div>
-          {/* floating chips */}
-          <div className="absolute left-2 top-6 hidden rounded-2xl bg-card px-4 py-3 shadow-card sm:block">
-            <p className="text-xs font-semibold text-navy">VIP Care Card</p>
-            <p className="text-[11px] text-navy/60">5th box free</p>
-          </div>
-          <div className="absolute bottom-8 right-2 hidden rounded-2xl bg-navy px-4 py-3 shadow-soft sm:block">
-            <p className="text-xs font-semibold text-cream">5 Care Routines</p>
-            <p className="text-[11px] text-cream/70">Built for real life</p>
+          {/* soft ambient backing glow */}
+          <div className="pointer-events-none absolute -inset-4 rounded-[2.75rem] bg-gold/10 blur-2xl" />
+
+          <div className="animate-floaty relative mx-auto w-full max-w-xl">
+            <div className="overflow-hidden rounded-[2rem] bg-card shadow-float ring-1 ring-navy/5">
+              <img
+                src={HERO_IMG}
+                alt="Paws & Miles premium care kit with care box, foam bottle, wipes, balm jar and VIP card"
+                className="block w-full"
+              />
+            </div>
+
+            {/* floating chips */}
+            <div className="absolute -left-3 top-8 hidden rounded-2xl border border-border/60 bg-card/95 px-4 py-3 shadow-card backdrop-blur sm:block">
+              <p className="text-xs font-semibold text-navy">VIP Care Card</p>
+              <p className="text-[11px] text-navy/60">5th box free</p>
+            </div>
+            <div className="absolute -bottom-4 right-3 hidden rounded-2xl bg-navy px-4 py-3 shadow-soft sm:block">
+              <p className="text-xs font-semibold text-cream">5 Care Routines</p>
+              <p className="text-[11px] text-cream/70">Built for real life</p>
+            </div>
           </div>
         </motion.div>
       </div>
