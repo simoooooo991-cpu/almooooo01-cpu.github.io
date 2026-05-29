@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* ===== Brand raw tokens (HSL) ===== */
+        /* Navy #10233F */      --navy: 216 60% 15%;
+        /* Deep accent #0B1A2E */ --navy-deep: 214 61% 11%;
+        /* Warm cream #F7F1E6 */ --cream: 39 50% 94%;
+        --cream-soft: 39 42% 90%;
+        /* Sage #7FA37B */      --sage: 114 20% 56%;
+        --sage-deep: 114 22% 40%;
+        /* Soft gold #E8C75A */ --gold: 46 76% 63%;
+        --gold-soft: 46 72% 80%;
+        --white: 0 0% 100%;
+
+        /* ===== Semantic tokens ===== */
+        --background: 39 50% 96%;
+        --foreground: 216 55% 16%;
+
+        --card: 0 0% 100%;
+        --card-foreground: 216 55% 16%;
+
+        --popover: 0 0% 100%;
+        --popover-foreground: 216 55% 16%;
+
+        --primary: 216 60% 15%;
+        --primary-foreground: 39 50% 96%;
+
+        --secondary: 114 22% 40%;
+        --secondary-foreground: 0 0% 100%;
+
+        --muted: 39 38% 91%;
+        --muted-foreground: 216 18% 40%;
+
+        --accent: 46 76% 63%;
+        --accent-foreground: 216 60% 15%;
+
+        --destructive: 0 72% 48%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 39 24% 84%;
+        --input: 39 24% 84%;
+        --ring: 216 60% 15%;
+
+        --radius: 1.25rem;
+
+        /* ===== Gradients ===== */
+        --gradient-cream: linear-gradient(180deg, hsl(39 55% 96%), hsl(39 44% 90%));
+        --gradient-navy: linear-gradient(135deg, hsl(214 61% 11%), hsl(216 56% 22%));
+        --gradient-sage: linear-gradient(135deg, hsl(114 24% 38%), hsl(114 20% 50%));
+        --gradient-gold-glow: radial-gradient(60% 60% at 50% 30%, hsl(46 80% 70% / 0.55), transparent 70%);
+
+        /* ===== Shadows ===== */
+        --shadow-soft: 0 18px 50px -20px hsl(216 55% 18% / 0.22);
+        --shadow-card: 0 8px 30px -12px hsl(216 40% 22% / 0.14);
+        --shadow-gold: 0 18px 44px -16px hsl(46 76% 48% / 0.45);
+        --shadow-float: 0 40px 90px -30px hsl(216 60% 14% / 0.40);
+
+        /* ===== Motion ===== */
+        --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dark {
+        --background: 214 61% 9%;
+        --foreground: 39 50% 94%;
+        --card: 216 50% 13%;
+        --card-foreground: 39 50% 94%;
+        --popover: 216 50% 13%;
+        --popover-foreground: 39 50% 94%;
+        --primary: 39 50% 94%;
+        --primary-foreground: 216 60% 15%;
+        --secondary: 114 22% 40%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 216 40% 18%;
+        --muted-foreground: 39 20% 70%;
+        --accent: 46 76% 63%;
+        --accent-foreground: 216 60% 15%;
+        --destructive: 0 62% 40%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 216 35% 22%;
+        --input: 216 35% 22%;
+        --ring: 46 76% 63%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Manrope', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4 {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+    ::selection {
+        background-color: hsl(var(--gold) / 0.55);
+        color: hsl(var(--navy));
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: 'Playfair Display', Georgia, serif;
+    }
+    .bg-gradient-cream {
+        background-image: var(--gradient-cream);
+    }
+    .bg-gradient-navy {
+        background-image: var(--gradient-navy);
+    }
+    .bg-gradient-sage {
+        background-image: var(--gradient-sage);
+    }
+    .shadow-soft {
+        box-shadow: var(--shadow-soft);
+    }
+    .shadow-card {
+        box-shadow: var(--shadow-card);
+    }
+    .shadow-gold {
+        box-shadow: var(--shadow-gold);
+    }
+    .shadow-float {
+        box-shadow: var(--shadow-float);
+    }
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+}
+.animate-floaty {
+    animation: floaty 6s ease-in-out infinite;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit; margin-right: inherit; margin-top: inherit; margin-bottom: inherit;
+        padding-left: inherit; padding-right: inherit; padding-top: inherit; padding-bottom: inherit;
+        column-gap: inherit; row-gap: inherit; gap: inherit;
+        border-left-width: inherit; border-right-width: inherit; border-top-width: inherit; border-bottom-width: inherit;
+        border-left-style: inherit; border-right-style: inherit; border-top-style: inherit; border-bottom-style: inherit;
+        border-left-color: inherit; border-right-color: inherit; border-top-color: inherit; border-bottom-color: inherit;
+    }
+}
